@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+results/
+data/**/*.xlsx
+data/**/*.xls
+*.pt
+*.pth
+*.ckpt
+.DS_Store
+
+# Experiment runtime artifacts
+outputs_*/
+logs_*/
+archived_input_workbooks/
+*.log
+*.xlsx
+*.xls
+*.csv
