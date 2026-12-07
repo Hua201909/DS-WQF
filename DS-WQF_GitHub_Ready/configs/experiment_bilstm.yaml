@@ -1,0 +1,64 @@
+experiment:
+  name: DS-WQF-bilstm-five-stations-hidden64-10seeds
+  output_dir: outputs_10seeds/main
+  device: auto
+  require_cuda: false
+  models:
+    - bilstm
+    - dual_space_clean_joint
+  reference_model: dual_space_clean_joint
+
+data:
+  feature_columns:
+    - "\u6C34\u6E29\u2103"
+    - "pH\u503C\u65E0\u91CF\u7EB2"
+    - "\u6EB6\u89E3\u6C27mg/L"
+    - "\u7535\u5BFC\u7387\u03BCs/cm"
+    - "\u6D4A\u5EA6NTU"
+  target_column: "\u6EB6\u89E3\u6C27mg/L"
+  id_column: "\u5E8F\u53F7"
+  time_column: null
+  sequence_length: 64
+  forecast_horizon: 1
+  train_ratio: 0.8
+
+training:
+  seeds: [1234, 42, 2024, 3407, 2025, 7, 21, 100, 2023, 2026]
+  batch_size: 128
+  num_workers: 0
+  max_epochs: 100
+  patience: 20
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  hidden_size: 64
+  lstm_layers: 1
+  lstm_dropout: 0.2
+  fc_dropout: 0.2
+  epsilon_f: 0.05
+  epsilon_s: 0.05
+  lambda_s: 0.1
+  tau: 1.0e-12
+  lambda_f_ablation: 0.1
+
+stations:
+  - name: GuanYan
+    train_file: data/train/GuanYan_train.xlsx
+    test_file: data/test/GuanYan_test.xlsx
+  - name: HuangShaWan
+    train_file: data/train/HuangShaWan_train.xlsx
+    test_file: data/test/HuangShaWan_test.xlsx
+  - name: BaiShaZhou
+    train_file: data/train/BaiShaZhou_train.xlsx
+    test_file: data/test/BaiShaZhou_test.xlsx
+  - name: DaRongJiang
+    train_file: data/train/DaRongJiang_train.xlsx
+    test_file: data/test/DaRongJiang_test.xlsx
+  - name: FuXing
+    train_file: data/train/FuXing_train.xlsx
+    test_file: data/test/FuXing_test.xlsx
+  
+tuning:
+  enabled: false
+  values: [0.01, 0.05]
+  seeds: [1234, 42, 2024, 3407, 2025, 7, 21, 100, 2023, 2026]
